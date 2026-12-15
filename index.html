@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1,viewport-fit=cover"
+  /><title>快艇骰子 · Yacht Dice</title>
+  <body>
+    <header>
+      <svg width="50" height="50" viewBox="0 0 60 60" fill="#f4cf87">
+        <path
+          d="M32 3Q33 23 14 37L32 34ZM35 9L49 36 35 33ZM4 39Q29 43 56 36L47 46H13Z"
+        />
+        <path
+          d="M6 51q6 -4 12 0t12 0 12 0 12 0"
+          stroke="#f4cf87"
+          stroke-width="3"
+          fill="none"
+        />
+      </svg>
+      <div>快艇骰子<small>YACHT DICE</small></div>
+      <nav>
+        <button id="online">好友联机</button
+        ><button id="sound" title="音效">♫</button
+        ><button id="reset" title="重新开始">↻</button
+        ><button id="help" title="规则">?</button>
+      </nav>
+    </header>
+    <main>
+      <section>
+        <div class="stats"><span id="round"></span><span id="best"></span></div>
+        <div id="players"></div>
+        <div id="table">
+          <div id="boot">
+            <b>游戏尚未启动</b><br />如果一直看到此提示，请先下载 HTML
+            文件，再用 Chrome 等浏览器打开。文件预览可能无法运行游戏脚本。
+          </div>
+        </div>
+        <footer>
+          <div id="tray"></div>
+          <div id="hint"></div>
+          <div class="buttons">
+            <button id="roll"></button><button id="jump">计分表</button>
+          </div>
+          <div class="motionbar">
+            <div id="left"></div>
+            <button id="motion" aria-pressed="false">摇一摇 · 关</button>
+          </div>
+        </footer>
+      </section>
+      <aside>
+        <h2>
+          <span class="sheetTitle">计分表</span>
+          <button class="step" id="prevCard" aria-label="上一位玩家">‹</button>
+          <small id="who" aria-live="polite">SCORECARD</small>
+          <button class="step" id="nextCard" aria-label="下一位玩家">›</button
+          ><button id="back">回到牌桌 ↑</button>
+        </h2>
+        <div id="upper"></div>
+        <div id="bonus"></div>
+        <div id="lower"></div>
+        <div class="total">总得分 <b id="score"></b></div>
+      </aside>
+    </main>
+    <dialog id="room">
+      <h2>好友联机</h2>
+      <div id="entry">
+        <input id="nick" maxlength="10" placeholder="你的昵称" /><button
+          id="create"
+        >
+          创建房间</button
+        ><input
+          id="code"
+          placeholder="六位房间号"
+          inputmode="numeric"
+          maxlength="6"
+        /><button id="join">加入房间</button
+        ><button id="netOpen">⚙ 高级设置</button>
+        <p>
+          2–4 人 ·
+          开局会重置单机进度。请只与信任的好友分享房间号，房主需保持网页在前台。
+        </p>
+      </div>
+      <div id="lobby" hidden>
+        <h3 id="number"></h3>
+        <img id="qr" hidden /><button id="copy">复制邀请</button>
+        <article id="members"></article>
+        <p id="routes"></p>
+        <button id="ready"></button>
+      </div>
+      <p id="status"></p>
+      <button id="closeRoom">关闭</button
+      ><button id="exit" hidden>退出房间</button>
+    </dialog>
+    <dialog id="network" aria-label="联机高级设置">
+      <h2>
+        联机高级设置<button id="netClose" aria-label="关闭设置">×</button>
+      </h2>
+      <p>通常无需修改。所有玩家需使用同一信令服务。</p>
+      <div id="choices"></div>
+      <details id="custom">
+        <summary>自定义服务器</summary>
+        <label
+          >PeerJS 信令地址<input id="signal" type="url" spellcheck="false"
+        /></label>
+        <label
+          >额外 STUN 地址（每行一个）<textarea
+            id="stun"
+            rows="2"
+            placeholder="stun:example.com:3478"
+          ></textarea>
+        </label>
+      </details>
+      <div id="relay" hidden>
+        <p>
+          服务商可能收费。仅本次打开有效，不写入邀请链接。请使用临时凭据，勿填写
+          API 密钥。
+        </p>
+        <textarea
+          id="turn"
+          aria-label="TURN 地址"
+          rows="2"
+          placeholder="turn:example.com:3478?transport=udp&#10;turns:example.com:5349?transport=tcp"
+        ></textarea>
+        <input
+          id="username"
+          aria-label="TURN 用户名"
+          placeholder="TURN 用户名"
+          autocomplete="off"
+        />
+        <input
+          id="credential"
+          aria-label="TURN 密码"
+          placeholder="TURN 临时密码"
+          type="password"
+          autocomplete="off"
+        />
+      </div>
+      <div class="netActions">
+        <button id="netReset">恢复默认</button
+        ><button id="netTest">检测连接</button>
+      </div>
+      <div id="netResult" role="status"></div>
+      <button id="netSave">保存设置</button>
+    </dialog>
+    <dialog id="message">
+      <h2 id="title"></h2>
+      <article id="text"></article>
+      <button id="ok">知道了</button><button id="cancel">取消</button>
+    </dialog>
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>
